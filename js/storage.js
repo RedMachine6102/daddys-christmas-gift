@@ -1,8 +1,8 @@
 (function () {
   const KEYS = {
-    FAVORITES: 'gift:favorites',
-    CURRENT_MESSAGE: 'gift:currentMessage',
-    CURRENT_MESSAGE_AT: 'gift:currentMessageAt',
+    FAVORITES: 'joke:favorites',
+    CURRENT_MESSAGE: 'joke:currentMessage',
+    CURRENT_MESSAGE_AT: 'joke:currentMessageAt',
   };
 
   function readJSON(key, fallback) {

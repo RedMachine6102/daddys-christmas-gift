@@ -1,5 +1,5 @@
 (function () {
-  const ONE_DAY = 10;//24 * 60 * 60 * 1000;
+  const ONE_DAY = 24 * 60 * 60 * 1000;
   const API_URL = 'https://icanhazdadjoke.com/';
   const TITLE_MAX = 40;
 
@@ -30,11 +30,26 @@
     return normalize(data);
   }
 
+  function isValidMessage(m) {
+    return (
+      m &&
+      typeof m === 'object' &&
+      typeof m.id === 'string' &&
+      typeof m.title === 'string' &&
+      typeof m.body === 'string' &&
+      m.type === 'joke'
+    );
+  }
+
   async function getTodaysMessage() {
     const cached = window.GiftStorage.getCurrentMessage();
     const now = Date.now();
 
-    if (cached && now - cached.fetchedAt < ONE_DAY) {
+    if (
+      cached &&
+      isValidMessage(cached.message) &&
+      now - cached.fetchedAt < ONE_DAY
+    ) {
       return { message: cached.message, fetchedAt: cached.fetchedAt };
     }
 

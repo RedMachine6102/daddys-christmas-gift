@@ -1,10 +1,10 @@
 # Daddy's Joke Box
 
-A daily joke gift. Shows one random dad joke from icanhazdadjoke per day,
+A daily joke gift. Shows three random dad jokes from icanhazdadjoke per day,
 with favorites saved locally in the browser.
 
 ## Pages
-- `index.html` — Today's joke (24-hour rotation)
+- `index.html` — Today's jokes (3 per day, reset at Central midnight)
 - `favorites.html` — Saved favorites with search-by-title
 
 ## Theme
@@ -27,12 +27,19 @@ amber-yellow spots, moss, and warm cream.
 | `--color-success` | `#6E8348` | `#94AC6C` |
 | `--color-border` | `#E0D6C0` | `#3B3125` |
 
+## Daily rotation
+- 3 jokes are fetched on the first visit of each Central-time calendar day.
+- Cache is keyed by `joke:daily` in `localStorage` with a `dayKey` of `YYYY-MM-DD` (America/Chicago).
+- On load, the cache is reused if `dayKey` matches today; otherwise 3 fresh jokes are fetched.
+- A timer reloads the page at the next Central midnight; `visibilitychange` catches tabs that were backgrounded.
+- No backend, no cron job — the logic runs entirely in the browser.
+
 ## Structure
 - `css/style.css` — Mobile-first styles, light/dark palette
-- `js/storage.js` — localStorage helpers (keys namespaced `joke:*`)
-- `js/message-service.js` — icanhazdadjoke fetch + 24-hour rotation
-- `js/home.js` — Home page wiring
-- `js/favorites.js` — Favorites page wiring
+- `js/storage.js` — localStorage helpers (`joke:favorites`, `joke:daily`)
+- `js/message-service.js` — icanhazdadjoke fetch, Central-time daily cache
+- `js/home.js` — Home page wiring (multi-card render, favorite toggles)
+- `js/favorites.js` — Favorites page wiring (search, remove)
 
 ## Deploy
 Push to `main`. GitHub Pages serves from the repo root.

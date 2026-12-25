@@ -43,9 +43,12 @@
       li.innerHTML = `
         <p class="favorite-body">${escapeHtml(fav.body)}</p>
         <p class="favorite-meta">${escapeHtml(fav.source)}</p>
-        <button class="btn btn-secondary favorite-remove" type="button" data-id="${escapeHtml(
-          fav.id
-        )}">Remove</button>
+        <button
+          class="btn btn-secondary favorite-remove"
+          type="button"
+          data-id="${escapeHtml(fav.id)}"
+          aria-label="Remove joke from favorites: ${escapeHtml(fav.title)}"
+        >Remove</button>
       `;
       listEl.appendChild(li);
     });

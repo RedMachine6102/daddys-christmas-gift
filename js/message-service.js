@@ -2,6 +2,7 @@
   const API_URL = 'https://icanhazdadjoke.com/';
   const CENTRAL_TZ = 'America/Chicago';
   const TITLE_MAX = 40;
+  const DAILY_COUNT = 3;
 
   function makeTitle(text) {
     const trimmed = text.trim();
@@ -30,11 +31,9 @@
   }
 
   async function fetchDailyMessages() {
-    const results = await Promise.allSettled([
-      fetchNewMessage(),
-      fetchNewMessage(),
-      fetchNewMessage(),
-    ]);
+    const results = await Promise.allSettled(
+      Array.from({ length: DAILY_COUNT }, () => fetchNewMessage())
+    );
     const seen = new Set();
     const messages = [];
     for (const r of results) {
@@ -43,7 +42,7 @@
         messages.push(r.value);
       }
     }
-    if (messages.length === 0) throw new Error('No recipes fetched');
+    if (messages.length === 0) throw new Error('No jokes fetched');
     return messages;
   }
 
@@ -53,7 +52,7 @@
       year: 'numeric',
       month: '2-digit',
       day: '2-digit',
-    }).format(date); // "YYYY-MM-DD"
+    }).format(date);
   }
 
   function centralWallToUtcMs(year, month, day, hour = 0, minute = 0, second = 0) {

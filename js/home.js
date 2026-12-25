@@ -66,7 +66,7 @@
         }
       });
     } catch (err) {
-      container.innerHTML = `<p class="loading">Couldn't load today's recipes. Try refreshing.</p>`;
+      container.innerHTML = `<p class="loading">Couldn't load today's jokes. Try refreshing.</p>`;
       console.error(err);
     }
   }

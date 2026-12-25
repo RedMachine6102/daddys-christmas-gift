@@ -1,15 +1,34 @@
 :root {
-  --color-bg: #fdf8f2;
-  --color-surface: #ffffff;
-  --color-text: #2b2b2b;
-  --color-muted: #6b6b6b;
-  --color-primary: #2e5e4e;
-  --color-primary-contrast: #ffffff;
-  --color-border: #e7ded4;
-  --radius: 12px;
+  /* Yellow-spotted salamander on earth — light (default) */
+  --color-bg: #F5F1E8;
+  --color-surface: #FFFDF8;
+  --color-text: #2A2118;
+  --color-muted: #6B5E4F;
+  --color-primary: #D9A93C;
+  --color-primary-contrast: #2A2118;
+  --color-accent: #8B5A2B;
+  --color-success: #6E8348;
+  --color-border: #E0D6C0;
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+  --radius: 12px;
   --space: 1rem;
   --max-width: 720px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #17130F;
+    --color-surface: #221C15;
+    --color-text: #F2EADB;
+    --color-muted: #A69880;
+    --color-primary: #EBC94A;
+    --color-primary-contrast: #17130F;
+    --color-accent: #D19A55;
+    --color-success: #94AC6C;
+    --color-border: #3B3125;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  }
 }
 
 * { box-sizing: border-box; }
@@ -43,6 +62,7 @@ html, body {
 .nav-link.is-active {
   background: var(--color-primary);
   color: var(--color-primary-contrast);
+  font-weight: 600;
 }
 
 /* Page container */
@@ -91,6 +111,7 @@ html, body {
   background: var(--color-primary);
   color: var(--color-primary-contrast);
   border-color: var(--color-primary);
+  font-weight: 600;
 }
 .btn-secondary {
   background: var(--color-surface);
@@ -104,12 +125,16 @@ html, body {
   align-items: center;
   gap: 0.5rem;
 }
+
+/* Feedback */
 .feedback {
-  color: var(--color-primary);
   font-size: 0.9rem;
   font-weight: 600;
   min-height: 1.5rem;
+  color: var(--color-muted);
 }
+.feedback-success { color: var(--color-success); }
+.feedback-removed { color: var(--color-accent); }
 
 /* Search */
 .search-wrap { margin-bottom: var(--space); }
@@ -119,8 +144,11 @@ html, body {
   padding: 0.5rem 0.75rem;
   border-radius: var(--radius);
   border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
   font-size: 1rem;
 }
+.search-input::placeholder { color: var(--color-muted); }
 
 /* Favorites list */
 .favorites-list {

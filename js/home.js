@@ -30,11 +30,15 @@
     toggleBtn.classList.toggle('btn-secondary', fav);
   }
 
-  function showFeedback(text) {
+  function showFeedback(text, kind) {
     feedback.textContent = text;
+    feedback.classList.remove('feedback-success', 'feedback-removed');
+    if (kind === 'success') feedback.classList.add('feedback-success');
+    if (kind === 'removed') feedback.classList.add('feedback-removed');
     clearTimeout(feedbackTimer);
     feedbackTimer = setTimeout(() => {
       feedback.textContent = '';
+      feedback.classList.remove('feedback-success', 'feedback-removed');
     }, 2000);
   }
 
@@ -44,12 +48,13 @@
     if (window.GiftStorage.isFavorite(currentMessage.id)) {
       window.GiftStorage.removeFavorite(currentMessage.id);
       updateToggleButton();
-      showFeedback('Removed');
+      showFeedback('Removed', 'removed');
     } else {
       window.GiftStorage.addFavorite(currentMessage);
       updateToggleButton();
       showFeedback(
-        window.GiftStorage.isFavorite(currentMessage.id) ? 'Saved!' : 'Could not save'
+        window.GiftStorage.isFavorite(currentMessage.id) ? 'Saved!' : 'Could not save',
+        'success'
       );
     }
   });

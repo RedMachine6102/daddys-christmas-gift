@@ -37,4 +37,4 @@ amber-yellow spots, moss, and warm cream.
 ## Deploy
 Push to `main`. GitHub Pages serves from the repo root.
 
-Live at: https://<username>.github.io/daddys-christmas-gift/
+Live at: https://redmachine6102.github.io/daddys-christmas-gift/
